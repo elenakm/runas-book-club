@@ -1,7 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import SocialFeed from './SocialFeed.astro';
+import { Image } from 'astro:assets';
 import editions from '../data/editions.json';
+import paper from '../assets/total-paper.png';
 import { T, pub, type Lang } from '../i18n';
 
 interface Props { lang: Lang; }
@@ -11,6 +13,9 @@ const bg = lang === 'bg';
 
 // Newest first, whatever order the JSON is in (dates are DD.MM.YYYY).
 const key = (d: string) => d.split('.').reverse().join('');
+// Sum of every edition's amount, so the counter updates when a report is added.
+const total = editions.reduce((sum, e) => sum + Number(e.amount.en.replace(/\D/g, '')), 0);
+
 const list = [...editions].sort((a, b) => key(b.date).localeCompare(key(a.date)));
 
 // Each edition as a past event, merged into the page's CollectionPage node in Base.
@@ -47,6 +52,11 @@ const pageSchema = {
     <div class="intro">
       <span class="eyebrow">{t.navReports}</span>
       <h1 class="h-page">{bg ? 'Всяко издание, всяко дарение.' : 'Every edition, every donation.'}</h1>
+      <div class="total">
+        <Image src={paper} alt="" widths={[480, 960]} sizes="(max-width: 760px) 90vw, 480px" class="paper" />
+        <span class="total-num" data-total={total}>€{total}</span>
+        <span class="total-label">{bg ? 'общо събрани' : 'total raised'}</span>
+      </div>
       <p class="lead" style="max-width:56ch">{bg
         ? 'Тук публикуваме резултатите от всяко издание: къде бяхме, колко събрахме, на коя организация дарихме и документа, който потвърждава дарението.'
         : 'This is where we publish the results of every edition: where we were, how much we raised, which charity we donated to, and the document that confirms the donation.'}</p>
@@ -78,6 +88,7 @@ const pageSchema = {
                 <a class="cert" href={pub(e.certificate)} target="_blank" rel="noopener">
                   <img src={pub(e.certificate)} alt={e.certificateAlt[lang]} loading="lazy" decoding="async">
                 </a>
+                {e.certificateNote && <p class="cert-note">{e.certificateNote[lang]}</p>}
               </div>
             </div>
           </div>
@@ -99,7 +110,30 @@ const pageSchema = {
 
 <style>
   .reports { gap: clamp(40px, 5cqw, 64px); }
-  .intro { display: flex; flex-direction: column; gap: 24px; max-width: 760px; }
+  .intro {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: 24px clamp(32px, 5cqw, 72px);
+    grid-template-areas: "eyebrow ." "title total" "lead total";
+  }
+  .intro .eyebrow { grid-area: eyebrow; }
+  .intro h1 { grid-area: title; }
+  .intro .lead { grid-area: lead; }
+  /* Spans title and lead rows, so it centres on the line between them. */
+  .total {
+    grid-area: total; align-self: center; justify-self: center;
+    position: relative; isolation: isolate; container-type: inline-size; width: min(100%, 380px); aspect-ratio: 1080 / 700;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  }
+  .total :global(.paper) { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+  .total > span { position: relative; }
+  .total-num {
+    font-weight: 500; font-size: 20cqw; line-height: 1; letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .total-label { font-size: 5cqw; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; }
+  @media (max-width: 959.98px) {
+    .intro { grid-template-columns: minmax(0, 1fr); grid-template-areas: "eyebrow" "title" "lead" "total"; }
+    .total { justify-self: center; }
+  }
   .editions { display: flex; flex-direction: column; gap: 16px; }
   .list { border-top: 1.5px solid var(--ink); }
   .item { border-bottom: 1px solid var(--line-3); }
@@ -116,6 +150,7 @@ const pageSchema = {
   .proof { display: flex; flex-direction: column; gap: 10px; }
   .cert { display: block; border: 1px solid var(--line-2); border-radius: 4px; overflow: hidden; background: #fff; }
   .cert img { display: block; width: 100%; height: auto; }
+  .cert-note { margin: 0; font-size: 14px; line-height: 1.5; }
   .note { margin: 8px 0 0; font-size: 15px; border-top: 1px solid var(--line-2); padding-top: 16px; }
   .social { display: flex; flex-direction: column; gap: 28px; }
   .social h2 { margin: 0; max-width: 28ch; text-wrap: balance; }
@@ -124,4 +159,24 @@ const pageSchema = {
 <script>
   import { initAccordions } from '../scripts/accordion';
   initAccordions();
+
+  // Count up to the total the first time it comes into view. The real number is in the HTML,
+  // so without JS (or with reduced motion) the total just shows.
+  const el = document.querySelector<HTMLElement>('.total-num');
+  if (el && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const total = Number(el.dataset.total);
+    el.textContent = '€0';
+    new IntersectionObserver((entries, io) => {
+      if (!entries[0].isIntersecting) return;
+      io.disconnect();
+      const start = performance.now();
+      const dur = 1600;
+      const tick = (now: number) => {
+        const p = Math.min((now - start) / dur, 1);
+        el.textContent = '€' + Math.round(total * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }).observe(el);
+  }
 </script>

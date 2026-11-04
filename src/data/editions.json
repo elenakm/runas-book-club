@@ -1,9 +1,18 @@
 [
   {
     "date": "20.09.2026",
-    "place": { "bg": "Морска градина Бургас поп-ъп щанд", "en": "Sea Garden Burgas, pop-up stall" },
-    "amount": { "bg": "70 €", "en": "€70" },
-    "charity": { "bg": "Фондация Спаси Коте Бургас", "en": "Save a Kitten Burgas" },
+    "place": {
+      "bg": "Морска градина Бургас поп-ъп щанд",
+      "en": "Sea Garden Burgas, pop-up stall"
+    },
+    "amount": {
+      "bg": "€70",
+      "en": "€70"
+    },
+    "charity": {
+      "bg": "Фондация Спаси Коте Бургас",
+      "en": "Save a Kitten Burgas"
+    },
     "charityUrl": "https://dmsbg.com/33518/poday-lapa-na-ulichna-kotk-dms-save/",
     "certificate": "certificates/2026-09-20.jpg",
     "certificateAlt": {
@@ -13,9 +22,18 @@
   },
   {
     "date": "01.10.2026",
-    "place": { "bg": "C.A.S.A. Triangulo Creativo, Бургас", "en": "C.A.S.A. Triangulo Creativo, Burgas" },
-    "amount": { "bg": "200 €", "en": "€200" },
-    "charity": { "bg": "Фондация Спаси Коте Бургас", "en": "Save a Kitten Burgas" },
+    "place": {
+      "bg": "C.A.S.A. Triangulo Creativo, Бургас",
+      "en": "C.A.S.A. Triangulo Creativo, Burgas"
+    },
+    "amount": {
+      "bg": "€200",
+      "en": "€200"
+    },
+    "charity": {
+      "bg": "Фондация Спаси Коте Бургас",
+      "en": "Save a Kitten Burgas"
+    },
     "charityUrl": "https://dmsbg.com/33518/poday-lapa-na-ulichna-kotk-dms-save/",
     "certificate": "certificates/2026-10-01.jpg",
     "certificateAlt": {
@@ -25,15 +43,56 @@
   },
   {
     "date": "17.10.2026",
-    "place": { "bg": "Less is More Есенна среща за размяна, ресторант Opera Garden Бургас", "en": "Less is More Autumn Swap Event, Restaurant Opera Garden Burgas" },
-    "placeLink": { "text": "Less is More", "url": "https://www.instagram.com/lessismoreburgas/" },
-    "amount": { "bg": "100 €", "en": "€100" },
-    "charity": { "bg": "Фондация Спаси Коте Бургас", "en": "Save a Kitten Burgas" },
+    "place": {
+      "bg": "Less is More Есенна среща за размяна, ресторант Opera Garden Бургас",
+      "en": "Less is More Autumn Swap Event, Restaurant Opera Garden Burgas"
+    },
+    "placeLink": {
+      "text": "Less is More",
+      "url": "https://www.instagram.com/lessismoreburgas/"
+    },
+    "amount": {
+      "bg": "€100",
+      "en": "€100"
+    },
+    "charity": {
+      "bg": "Фондация Спаси Коте Бургас",
+      "en": "Save a Kitten Burgas"
+    },
     "charityUrl": "https://dmsbg.com/33518/poday-lapa-na-ulichna-kotk-dms-save/",
     "certificate": "certificates/2026-10-17.jpg",
     "certificateAlt": {
       "bg": "Сертификат за дарение № 52041, 100 €, 22.10.2026",
       "en": "Donation certificate No. 52041, €100, 22.10.2026"
+    }
+  },
+  {
+    "date": "01.11.2026",
+    "place": {
+      "bg": "Благотворително парти за 7-мия рожден ден на танцовата школа \"The Heels Circle\"",
+      "en": "Charity party for \"The Heels Circle\" dance school's 7th birthday"
+    },
+    "placeLink": {
+      "text": "The Heels Circle",
+      "url": "https://www.instagram.com/theheelscircle/"
+    },
+    "amount": {
+      "bg": "€260",
+      "en": "€260"
+    },
+    "charity": {
+      "bg": "Приют за кучета \"Спаси ме\"",
+      "en": "Dog Shelter \"Save me\""
+    },
+    "charityUrl": "https://dmsbg.com/7774/dms-priut/",
+    "certificate": "certificates/2026-11-01.jpg",
+    "certificateAlt": {
+      "bg": "Сертификат за дарение № 52121, €515, 01.11.2026",
+      "en": "Donation certificate No. 52121, €515, 01.11.2026"
+    },
+    "certificateNote": {
+      "bg": "*Бележка към сертификата за дарение: цялата събрана сума от всички инициативи по време на събитието е €515, като €260 са от продажби на Runa’s Book Club.",
+      "en": "*Note on the certificate donation amount: the full amount raised at the event from multiple charity initiatives is €515, of which €260 came from Runa’s Book Club sales."
     }
   }
 ]
