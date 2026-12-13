@@ -8,8 +8,10 @@ interface Props {
   lang: Lang; page: Page;
   /** Extra schema.org fields merged into this page's WebPage node (e.g. a more specific @type, mainEntity). */
   pageSchema?: Record<string, unknown>;
+  /** Keep the page out of search: robots noindex, no hreflang, no structured data, language switch goes to the other home. */
+  noindex?: boolean;
 }
-const { lang, page, pageSchema } = Astro.props;
+const { lang, page, pageSchema, noindex = false } = Astro.props;
 const t = T[lang];
 const other: Lang = lang === 'bg' ? 'en' : 'bg';
 const meta = META[lang][page];
@@ -19,7 +21,7 @@ const navPages = ['story', 'books', 'otchet', 'faq', 'contact'] as const;
 
 // Structured data: one graph per page, tying the page to the site and the club.
 const PAGE_TYPE: Record<Page, string> = {
-  home: 'WebPage', story: 'AboutPage', books: 'CollectionPage', otchet: 'CollectionPage', faq: 'FAQPage', contact: 'ContactPage',
+  home: 'WebPage', gift: 'WebPage', story: 'AboutPage', books: 'CollectionPage', otchet: 'CollectionPage', faq: 'FAQPage', contact: 'ContactPage',
 };
 const home = abs(href(lang, 'home'));
 const orgId = abs(href('bg', 'home')) + '#org';
@@ -62,7 +64,7 @@ const jsonLd = {
           '@type': 'BreadcrumbList',
           itemListElement: [
             { '@type': 'ListItem', position: 1, name: 'Runa’s Book Club', item: home },
-            { '@type': 'ListItem', position: 2, name: NAV_LABEL[lang][page], item: canonical },
+            { '@type': 'ListItem', position: 2, name: page === 'gift' ? meta.title : NAV_LABEL[lang][page], item: canonical },
           ],
         },
       }),
@@ -78,10 +80,13 @@ const jsonLd = {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{meta.title}</title>
   <meta name="description" content={meta.description}>
+  {noindex && <meta name="robots" content="noindex, follow">}
   <link rel="canonical" href={canonical}>
-  <link rel="alternate" hreflang="bg" href={abs(href('bg', page))}>
-  <link rel="alternate" hreflang="en" href={abs(href('en', page))}>
-  <link rel="alternate" hreflang="x-default" href={abs(href('bg', page))}>
+  {!noindex && <Fragment>
+    <link rel="alternate" hreflang="bg" href={abs(href('bg', page))}>
+    <link rel="alternate" hreflang="en" href={abs(href('en', page))}>
+    <link rel="alternate" hreflang="x-default" href={abs(href('bg', page))}>
+  </Fragment>}
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Runa’s Book Club">
   <meta property="og:title" content={meta.title}>
@@ -100,7 +105,7 @@ const jsonLd = {
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap">
-  <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  {!noindex && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   <slot name="head" />
 </head>
 <body>
@@ -120,7 +125,7 @@ const jsonLd = {
       <div class="lang">
         <span aria-hidden="true">БГ</span>
         <a class="switch" id="lang-switch" role="switch" aria-checked={lang === 'en' ? 'true' : 'false'}
-           aria-label="English / Български" href={href(other, page)} hreflang={other}>
+           aria-label="English / Български" href={href(other, noindex ? 'home' : page)} hreflang={other}>
           <span class="switch-knob"></span>
         </a>
         <span aria-hidden="true">EN</span>
