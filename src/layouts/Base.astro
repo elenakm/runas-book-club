@@ -8,7 +8,7 @@ interface Props {
   lang: Lang; page: Page;
   /** Extra schema.org fields merged into this page's WebPage node (e.g. a more specific @type, mainEntity). */
   pageSchema?: Record<string, unknown>;
-  /** Keep the page out of search: robots noindex, no hreflang, no structured data, language switch goes to the other home. */
+  /** Keep the page out of search: robots noindex, no hreflang, no structured data. */
   noindex?: boolean;
 }
 const { lang, page, pageSchema, noindex = false } = Astro.props;
@@ -125,7 +125,7 @@ const jsonLd = {
       <div class="lang">
         <span aria-hidden="true">БГ</span>
         <a class="switch" id="lang-switch" role="switch" aria-checked={lang === 'en' ? 'true' : 'false'}
-           aria-label="English / Български" href={href(other, noindex ? 'home' : page)} hreflang={other}>
+           aria-label="English / Български" href={href(other, page)} hreflang={other}>
           <span class="switch-knob"></span>
         </a>
         <span aria-hidden="true">EN</span>

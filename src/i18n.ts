@@ -105,10 +105,9 @@ export const META: Record<Lang, Record<Page, { title: string; description: strin
       title: 'Contact · Runa’s Book Club',
       description: 'Donate books or invite us to your event in Burgas with a stall. Message us on Instagram: @runas.bookclub.',
     },
-    // Bulgarian-only page; this entry only satisfies the type.
     gift: {
       title: 'A gift with a cause · Runa’s Book Club',
-      description: 'This book comes from Runa’s Book Club in Burgas. Someone picked it especially for you, and helped a good cause.',
+      description: 'This book comes from Runa’s Book Club in Burgas. Someone picked it especially for you, and helped a good cause by doing so.',
     },
   },
 };

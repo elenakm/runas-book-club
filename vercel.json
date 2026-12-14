@@ -6,6 +6,8 @@
   "trailingSlash": true,
   "headers": [
     { "source": "/gift/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
-    { "source": "/gift", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
+    { "source": "/gift", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
+    { "source": "/en/gift/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
+    { "source": "/en/gift", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
   ]
 }
