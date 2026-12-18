@@ -45,31 +45,38 @@ const story = bg
       'The next day, a friend and I set them out in the park under a sign: Blind Date With a Book. Price: whatever you felt like donating, all of it going to charity.',
       'In two hours, most of the books found new homes and we raised €70 for Save a Kitten Burgas. A second edition was inevitable, and some readers even offered to donate their own books for it.',
     ];
-const total = String(photos.length).padStart(2, '0');
+// Two carousels: photos 1-4 after paragraph 2, photos 5-8 after the last paragraph.
+const films = [photos.slice(0, 4), photos.slice(4)];
+const pad = (n: number) => String(n).padStart(2, '0');
 ---
 <Base lang={lang} page="story">
   <article class="page page-1120 story">
     <div class="intro">
       <span class="eyebrow">{t.navStory}</span>
       <h1 class="h-page">{bg ? 'Как започнахме' : 'How it all started'}</h1>
-      <div class="copy">{story.map((p) => <p>{p}</p>)}</div>
+      <div class="copy">{story.slice(0, 2).map((p) => <p>{p}</p>)}</div>
     </div>
 
-    <div class="film" aria-roledescription="carousel" aria-label={bg ? 'Снимки' : 'Photos'}>
-      <div class="strip" id="strip" tabindex="0">
-        {photos.map((p, i) => (
-          <Image src={p.src} alt={bg ? p.bg : p.en} widths={[340, 700]} sizes="min(78vw, 340px)"
-                 loading={i < 3 ? 'eager' : 'lazy'} />
-        ))}
-      </div>
-      <div class="controls">
-        <span class="count" id="strip-count" aria-live="polite">01 / {total}</span>
-        <div class="arrows">
-          <button type="button" id="strip-prev" aria-label={t.prevPhoto}>←</button>
-          <button type="button" id="strip-next" aria-label={t.nextPhoto}>→</button>
+    {films.map((set, f) => (
+      <Fragment>
+        {f === 1 && <div class="copy">{story.slice(2).map((p) => <p>{p}</p>)}</div>}
+        <div class="film" aria-roledescription="carousel" aria-label={bg ? 'Снимки' : 'Photos'}>
+          <div class="strip" tabindex="0">
+            {set.map((p, i) => (
+              <Image src={p.src} alt={bg ? p.bg : p.en} widths={[340, 700]} sizes="min(78vw, 340px)"
+                     loading={f === 0 && i < 3 ? 'eager' : 'lazy'} />
+            ))}
+          </div>
+          <div class="controls">
+            <span class="count" aria-live="polite">01 / {pad(set.length)}</span>
+            <div class="arrows">
+              <button type="button" class="prev" aria-label={t.prevPhoto}>←</button>
+              <button type="button" class="next" aria-label={t.nextPhoto}>→</button>
+            </div>
+          </div>
         </div>
-      </div>
-    </div>
+      </Fragment>
+    ))}
 
     <div class="block team">
       <div class="who">
@@ -135,20 +142,22 @@ const total = String(photos.length).padStart(2, '0');
 </style>
 
 <script>
-  const strip = document.getElementById('strip')!;
-  const count = document.getElementById('strip-count')!;
-  const total = strip.children.length;
-  const step = () => {
-    const first = strip.firstElementChild as HTMLElement | null;
-    return first ? first.getBoundingClientRect().width + 16 : 356;
-  };
   const pad = (n: number) => String(n).padStart(2, '0');
-  let last = 0;
-  strip.addEventListener('scroll', () => {
-    const i = Math.min(Math.round(strip.scrollLeft / step()), total - 1);
-    if (i !== last) { last = i; count.textContent = `${pad(i + 1)} / ${pad(total)}`; }
-  }, { passive: true });
-  const by = (d: number) => strip.scrollBy({ left: d * step(), behavior: 'smooth' });
-  document.getElementById('strip-prev')!.addEventListener('click', () => by(-1));
-  document.getElementById('strip-next')!.addEventListener('click', () => by(1));
+  document.querySelectorAll<HTMLElement>('.film').forEach((film) => {
+    const strip = film.querySelector<HTMLElement>('.strip')!;
+    const count = film.querySelector<HTMLElement>('.count')!;
+    const total = strip.children.length;
+    const step = () => {
+      const first = strip.firstElementChild as HTMLElement | null;
+      return first ? first.getBoundingClientRect().width + 16 : 356;
+    };
+    let last = 0;
+    strip.addEventListener('scroll', () => {
+      const i = Math.min(Math.round(strip.scrollLeft / step()), total - 1);
+      if (i !== last) { last = i; count.textContent = `${pad(i + 1)} / ${pad(total)}`; }
+    }, { passive: true });
+    const by = (d: number) => strip.scrollBy({ left: d * step(), behavior: 'smooth' });
+    film.querySelector('.prev')!.addEventListener('click', () => by(-1));
+    film.querySelector('.next')!.addEventListener('click', () => by(1));
+  });
 </script>
