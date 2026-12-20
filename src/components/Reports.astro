@@ -12,7 +12,14 @@ const t = T[lang];
 const bg = lang === 'bg';
 
 // Newest first, whatever order the JSON is in (dates are DD.MM.YYYY).
-const key = (d: string) => d.split('.').reverse().join('');
+// A multi-day edition is written "19-20.12.2026"; sort by its first day.
+const key = (d: string) => d.replace(/-\d+/, '').split('.').reverse().join('');
+// ISO date for schema. which=0 is the first day, which=1 the last (same day for one-day editions).
+const iso = (d: string, which: 0 | 1) => {
+  const [days, m, y] = d.split('.');
+  const parts = days.split('-');
+  return `${y}-${m}-${parts[which ? parts.length - 1 : 0]}`;
+};
 // Sum of every edition's amount, so the counter updates when a report is added.
 const total = editions.reduce((sum, e) => sum + Number(e.amount.en.replace(/\D/g, '')), 0);
 
@@ -29,7 +36,8 @@ const pageSchema = {
       item: {
         '@type': 'Event',
         name: `Runa’s Book Club · ${e.place[lang]}`,
-        startDate: e.date.split('.').reverse().join('-'),
+        startDate: iso(e.date, 0),
+        endDate: iso(e.date, 1),
         eventStatus: 'https://schema.org/EventScheduled',
         eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
         location: {
@@ -85,9 +93,11 @@ const pageSchema = {
               </dl>
               <div class="proof">
                 <span class="dt">{t.fProof}</span>
-                <a class="cert" href={pub(e.certificate)} target="_blank" rel="noopener">
-                  <img src={pub(e.certificate)} alt={e.certificateAlt[lang]} loading="lazy" decoding="async">
-                </a>
+                {e.certificate && e.certificateAlt
+                  ? <a class="cert" href={pub(e.certificate)} target="_blank" rel="noopener">
+                      <img src={pub(e.certificate)} alt={e.certificateAlt[lang]} loading="lazy" decoding="async">
+                    </a>
+                  : e.certificatePending && <p class="cert-pending">{e.certificatePending[lang]}</p>}
                 {e.certificateNote && <p class="cert-note">{e.certificateNote[lang]}</p>}
               </div>
             </div>
@@ -148,6 +158,7 @@ const pageSchema = {
   .cert { display: block; border: 1px solid var(--line-2); border-radius: 4px; overflow: hidden; background: #fff; }
   .cert img { display: block; width: 100%; height: auto; }
   .cert-note { margin: 0; font-size: 14px; line-height: 1.5; }
+  .cert-pending { margin: 0; font-size: 18px; }
   .social { display: flex; flex-direction: column; gap: 28px; }
   .social h2 { margin: 0; max-width: 28ch; text-wrap: balance; }
 </style>

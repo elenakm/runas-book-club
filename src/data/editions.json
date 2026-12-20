@@ -94,5 +94,25 @@
       "bg": "*Бележка към сертификата за дарение: цялата събрана сума от всички инициативи по време на събитието е €515, като €260 са от продажби на Runa’s Book Club.",
       "en": "*Note on the certificate donation amount: the full amount raised at the event from multiple charity initiatives is €515, of which €260 came from Runa’s Book Club sales."
     }
+  },
+  {
+    "date": "19-20.12.2026",
+    "place": {
+      "bg": "Коледен Базар НХК Бургас",
+      "en": "Christmas Bazaar NHK Burgas"
+    },
+    "amount": {
+      "bg": "€1,107",
+      "en": "€1,107"
+    },
+    "charity": {
+      "bg": "Special Cats Rescue Bulgaria",
+      "en": "Special Cats Rescue Bulgaria"
+    },
+    "charityUrl": "https://www.facebook.com/p/Special-Cats-Rescue-Bulgaria-61590681081742/",
+    "certificatePending": {
+      "bg": "Скоро ще бъде добавен сертификат за дарение :)",
+      "en": "Coming soon :)"
+    }
   }
 ]
