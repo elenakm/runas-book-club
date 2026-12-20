@@ -6,6 +6,8 @@ import elenaBg from '../assets/elena-runa-bg.png';
 import elenaEn from '../assets/elena-runa-en.png';
 import mihaelaBg from '../assets/mihaela-collage-bg.png';
 import mihaelaEn from '../assets/mihaela-collage-en.png';
+import stefanBg from '../assets/stefan-collage-bg.png';
+import stefanEn from '../assets/stefan-collage-en.png';
 import p1 from '../assets/story/01-books.png';
 import p2 from '../assets/story/02-wrapped.png';
 import p3 from '../assets/story/03-labels.png';
@@ -82,13 +84,15 @@ const pad = (n: number) => String(n).padStart(2, '0');
       <div class="who">
         <h2 class="h-section">{bg ? 'Кой стои зад проекта' : 'Who runs this'}</h2>
         <p class="p18" style="max-width:52ch">{bg
-          ? 'Проектът е започнат от Елена Маринова и Михаела Иванова, с помощта на Руна, разбира се. ;)'
-          : 'Started by Elena Marinova and Michaela Ivanova, with help from Runa, of course. ;)'}</p>
+          ? 'Проектът е започнат от Елена Маринова, Михаела Иванова и Стефан Ганчев, с помощта на Руна, разбира се. ;)'
+          : 'Started by Elena Marinova, Michaela Ivanova and Stefan Ganchev, with help from Runa, of course. ;)'}</p>
       </div>
       <div class="founders">
         <Image src={bg ? elenaBg : elenaEn} alt={bg ? 'Елена и котката Руна' : 'Elena and Runa the cat'}
                widths={[440, 880]} sizes="(max-width: 480px) calc(100vw - 40px), 440px" />
         <Image src={bg ? mihaelaBg : mihaelaEn} alt={bg ? 'Михаела' : 'Michaela'}
+               widths={[440, 880]} sizes="(max-width: 480px) calc(100vw - 40px), 440px" />
+        <Image src={bg ? stefanBg : stefanEn} alt={bg ? 'Стефан с котка на рамото' : 'Stefan with a cat on his shoulder'}
                widths={[440, 880]} sizes="(max-width: 480px) calc(100vw - 40px), 440px" />
       </div>
     </div>
@@ -137,8 +141,12 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .who { display: flex; flex-direction: column; gap: 20px; }
   .p18 { margin: 0; font-size: 18px; }
   .team { display: flex; flex-direction: column; }
-  .founders { display: flex; flex-wrap: wrap; justify-content: center; gap: 40px; }
-  .founders :global(img) { display: block; width: 100%; max-width: 440px; height: auto; }
+  /* Three equal columns on desktop, one per row on phones, so every photo is the same size. */
+  .founders { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3cqw, 40px); }
+  .founders :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; }
+  @media (max-width: 759.98px) {
+    .founders { grid-template-columns: minmax(0, 440px); justify-content: center; }
+  }
 </style>
 
 <script>
