@@ -95,6 +95,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
         <Image src={bg ? stefanBg : stefanEn} alt={bg ? 'Стефан с котка на рамото' : 'Stefan with a cat on his shoulder'}
                widths={[440, 880]} sizes="(max-width: 480px) calc(100vw - 40px), 440px" />
       </div>
+      <p class="p18 studio">{bg
+        ? <Fragment>Когато не опаковаме книги, правим сайтове, дигитален маркетинг и бизнес автоматизации във <a href="https://vipexstudio.com/" target="_blank" rel="noopener">Vipex Studio</a>. Тази работа ни позволява да отделяме време за благотворителност. Ако имате нужда от нещо такова, пишете ни.</Fragment>
+        : <Fragment>When we’re not wrapping books, we build websites and handle digital marketing and business automation at <a href="https://vipexstudio.com/" target="_blank" rel="noopener">Vipex Studio</a>. That work is what gives us time for charity. If you need any of that, get in touch.</Fragment>}</p>
     </div>
 
     <div class="block">
@@ -141,6 +144,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .who { display: flex; flex-direction: column; gap: 20px; }
   .p18 { margin: 0; font-size: 18px; }
   .team { display: flex; flex-direction: column; }
+  .studio { max-width: 60ch; text-wrap: pretty; }
+  .studio a { text-underline-offset: 3px; }
   /* Three equal columns on desktop, one per row on phones, so every photo is the same size. */
   .founders { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3cqw, 40px); }
   .founders :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; }
